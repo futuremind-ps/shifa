@@ -1,0 +1,12 @@
+services:
+  shifa:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret}
+      SEED_DEMO: ${SEED_DEMO:-1}
+    volumes:
+      - shifa-data:/data
+volumes:
+  shifa-data:
